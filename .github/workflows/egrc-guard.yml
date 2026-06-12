@@ -1,0 +1,43 @@
+name: EGRC Guard
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  egrc-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install EGRC Guard
+        run: python -m pip install -e .
+
+      - name: Check current claim
+        run: |
+          if [ -f ".egrc/current-claim.json" ]; then
+            egrc check \
+              --claim .egrc/current-claim.json \
+              --root . \
+              --out .egrc/reports/current-report.json \
+              --wound-out .egrc/wounds/current-wound.json
+          else
+            echo "No .egrc/current-claim.json found; skipping claim check."
+          fi
+
+      - name: Audit public README story
+        run: |
+          if [ -f "README.md" ]; then
+            egrc story-audit \
+              --text README.md \
+              --out .egrc/reports/readme-story-audit.json
+          else
+            echo "No README.md found; skipping story audit."
+          fi

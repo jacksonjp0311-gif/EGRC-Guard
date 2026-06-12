@@ -1,0 +1,23 @@
+{
+  "schema": "EGRC-CLAIM-v0.1",
+  "claim_id": "false-green-demo",
+  "type": "ci_green",
+  "subject": "demo-commit",
+  "statement": "The demo commit is green.",
+  "evidence": [
+    "examples/ci-failure.json"
+  ],
+  "authority": {
+    "human_authorized": false,
+    "authorization_basis": "not-authorized"
+  },
+  "created_at": "2026-06-12T00:00:00Z",
+  "non_claim_locks": [
+    "not_a_claim_of_truth",
+    "not_a_proof_of_code_correctness",
+    "not_a_proof_of_security",
+    "not_a_proof_of_production_readiness",
+    "not_autonomous_self_authorization",
+    "not_model_weight_learning"
+  ]
+}

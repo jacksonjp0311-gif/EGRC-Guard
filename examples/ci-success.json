@@ -1,0 +1,9 @@
+{
+  "schema": "EGRC-EVIDENCE-v0.1",
+  "evidence_id": "ci-success-example",
+  "kind": "ci",
+  "subject": "demo-commit",
+  "status": "success",
+  "source": "example",
+  "observed_at": "2026-06-12T00:00:00Z"
+}

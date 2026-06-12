@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "egrc-guard"
+version = "0.3.0"
+description = "Evidence-Gated Reflexive Computation guardrail CLI: no claim without evidence, no mutation without authority, no memory without provenance."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "James Paul Jackson" }]
+license = { text = "MIT" }
+dependencies = []
+keywords = ["ai-safety", "evidence", "guardrails", "ci", "agents", "provenance", "claims"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: Software Development :: Testing",
+]
+
+[project.urls]
+Homepage = "https://gist.github.com/jacksonjp0311-gif"
+Source = "https://github.com/jacksonjp0311-gif"
+
+[project.scripts]
+egrc = "egrc_guard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
